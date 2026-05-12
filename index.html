@@ -32,6 +32,13 @@
       <div class="xp-bar">
         <div class="xp-fill" id="xpFill"></div>
       </div>
+      <div class="sync-row">
+        <span class="sync-status" id="syncStatus" data-state="idle">
+          <span class="sync-dot"></span>
+          <span class="sync-text">Conectando…</span>
+        </span>
+        <span class="client-id" id="clientIdLabel" title="Tu ID de dispositivo (anónimo). Cópialo para sincronizar con otro navegador."></span>
+      </div>
     </div>
   </div>
 </header>
@@ -63,6 +70,7 @@
   <button class="btn ghost" id="exportBtn">⬇️ Exportar progreso</button>
   <button class="btn ghost" id="importBtn">⬆️ Importar</button>
   <input type="file" id="importFile" accept="application/json" hidden />
+  <button class="btn ghost" id="changeIdBtn">🔑 Cambiar ID</button>
   <button class="btn danger" id="resetBtn">↺ Reiniciar todo</button>
 </div>
 
@@ -85,6 +93,7 @@
   </form>
 </dialog>
 
+<script src="insforge.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

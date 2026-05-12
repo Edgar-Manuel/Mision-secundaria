@@ -21,21 +21,67 @@ Una app web ligera, sin dependencias, para completar las **50 misiones secundari
 
 ## 🚀 Cómo usarla
 
-Solo abre `index.html` en cualquier navegador moderno. Eso es todo.
-
 ```bash
-# opcional: servidor local
+# servidor local (recomendado para que funcione fetch)
 python3 -m http.server 8000
 # luego visita http://localhost:8000
 ```
+
+Abrirla con `file://` también funciona en modo offline, pero la sincronización
+con InsForge requiere `http://` o `https://`.
+
+## ☁️ Backend (InsForge)
+
+La app sincroniza tu progreso con un proyecto de **InsForge** vía REST. Los
+credenciales en `insforge.js` son publicables (`apikey` + `anon JWT`):
+el aislamiento por dispositivo se hace con un `client_id` (UUID) generado en el
+navegador.
+
+### 1) Crear la tabla `quest_state`
+
+Ejecuta `db/schema.sql` **una sola vez** en tu proyecto. Tres formas:
+
+**a) Dashboard de InsForge** → SQL editor → pegar `db/schema.sql` → Run.
+
+**b) `psql` desde tu máquina** (no funciona desde este sandbox por firewall):
+
+```bash
+PGPASSWORD='<tu_password>' psql \
+  "host=k52z9met.eu-central.database.insforge.app port=5432 \
+   dbname=insforge user=postgres sslmode=require" \
+  -f db/schema.sql
+```
+
+**c) CLI de InsForge** (cuando tengas una `uak_` user API key):
+
+```bash
+npx @insforge/cli login --user-api-key uak_xxx
+npx @insforge/cli link --project-id 812f6d80-43c3-4ef9-881c-5305954c7b11
+npx @insforge/cli db sql < db/schema.sql      # o copia/pega en el dashboard
+```
+
+### 2) Cambiar de proyecto
+
+Edita `insforge.js` y reemplaza `url`, `anonKey` y `anonJwt` por los de tu
+propio proyecto (los obtienes en el dashboard → Settings → API).
+
+### 3) Compartir progreso entre dispositivos
+
+Cada navegador genera su propio `client_id` (visible en la barra superior).
+Para usar el mismo progreso desde otro navegador / teléfono:
+
+1. Cópialo desde el chip "ID: …" en la barra superior.
+2. En el otro dispositivo, pulsa **🔑 Cambiar ID**, pega el UUID y recarga.
 
 ## 📂 Estructura
 
 ```
 .
-├── index.html   # Marcado de la app
-├── styles.css   # Tema oscuro tipo RPG
-└── app.js       # Lógica + datos de las 50 misiones
+├── index.html      # Marcado de la app
+├── styles.css      # Tema oscuro tipo RPG
+├── app.js          # Lógica + datos de las 50 misiones + sync
+├── insforge.js     # Cliente REST contra InsForge
+└── db/schema.sql   # Tabla quest_state + RLS para rol anon
 ```
 
 ## 🏆 Rangos

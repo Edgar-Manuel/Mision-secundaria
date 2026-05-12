@@ -79,8 +79,28 @@ const RANKS = [
 ];
 
 const STORAGE_KEY = "side-quests-state-v1";
+const CLIENT_ID_KEY = "side-quests-client-id";
+const UPDATED_AT_KEY = "side-quests-updated-at";
 
+const clientId = ensureClientId();
 const state = loadState();
+
+function ensureClientId() {
+  let id = localStorage.getItem(CLIENT_ID_KEY);
+  if (!id) {
+    id = (crypto.randomUUID && crypto.randomUUID()) || fallbackUuid();
+    localStorage.setItem(CLIENT_ID_KEY, id);
+  }
+  return id;
+}
+
+function fallbackUuid() {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
 
 function loadState() {
   try {
@@ -94,7 +114,10 @@ function loadState() {
 }
 
 function saveState() {
+  const stamp = new Date().toISOString();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem(UPDATED_AT_KEY, stamp);
+  scheduleSync();
 }
 
 function isDone(id) { return !!state.done[id]; }
@@ -309,6 +332,22 @@ $("#exportBtn").addEventListener("click", () => {
   toast("⬇️ Progreso exportado.");
 });
 
+$("#changeIdBtn").addEventListener("click", async () => {
+  const current = localStorage.getItem(CLIENT_ID_KEY) || "";
+  const next = prompt(
+    "Pega aquí el ID (UUID) del dispositivo que quieres usar para cargar su progreso.\n\nDeja vacío y cancela para conservar el actual.",
+    current
+  );
+  if (!next || next === current) return;
+  if (!/^[0-9a-fA-F-]{36}$/.test(next.trim())) {
+    toast("⚠️ El ID debe ser un UUID válido.");
+    return;
+  }
+  localStorage.setItem(CLIENT_ID_KEY, next.trim());
+  toast("🔁 ID actualizado. Recargando…");
+  setTimeout(() => location.reload(), 700);
+});
+
 $("#importBtn").addEventListener("click", () => $("#importFile").click());
 $("#importFile").addEventListener("change", async (e) => {
   const file = e.target.files?.[0];
@@ -328,3 +367,98 @@ $("#importFile").addEventListener("change", async (e) => {
 });
 
 render();
+initClientIdUi();
+bootstrapSync();
+
+// ---- Sync layer ----------------------------------------------------------
+
+function initClientIdUi() {
+  const label = $("#clientIdLabel");
+  if (!label) return;
+  const short = clientId.slice(0, 8);
+  label.textContent = `ID: ${short}…`;
+  label.title = `Tu ID de dispositivo:\n${clientId}\n\nClic para copiar.`;
+  label.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(clientId);
+      toast(`📋 ID copiado: ${clientId}`);
+    } catch {
+      toast(clientId);
+    }
+  });
+}
+
+function setSyncStatus(stateName, text) {
+  const el = $("#syncStatus");
+  if (!el) return;
+  el.dataset.state = stateName;
+  $(".sync-text", el).textContent = text;
+}
+
+let syncTimer = null;
+let syncing = false;
+let pendingSync = false;
+
+function scheduleSync() {
+  if (!window.InsForge) return;
+  setSyncStatus("idle", "Cambios pendientes…");
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(runSync, 800);
+}
+
+async function runSync() {
+  if (!window.InsForge) return;
+  if (syncing) { pendingSync = true; return; }
+  syncing = true;
+  setSyncStatus("syncing", "Sincronizando…");
+  try {
+    await window.InsForge.upsertState(clientId, state);
+    setSyncStatus("synced", "Sincronizado");
+  } catch (err) {
+    console.warn("[sync] upsert failed", err);
+    setSyncStatus("error", "Error al sincronizar");
+  } finally {
+    syncing = false;
+    if (pendingSync) {
+      pendingSync = false;
+      scheduleSync();
+    }
+  }
+}
+
+async function bootstrapSync() {
+  if (!window.InsForge) {
+    setSyncStatus("offline", "Modo local");
+    return;
+  }
+  setSyncStatus("syncing", "Cargando progreso…");
+  try {
+    const row = await window.InsForge.fetchState(clientId);
+    if (row && row.state && typeof row.state === "object") {
+      const localStamp = Date.parse(localStorage.getItem(UPDATED_AT_KEY) || "") || 0;
+      const remoteStamp = Date.parse(row.updated_at || "") || 0;
+      if (remoteStamp >= localStamp) {
+        state.done = row.state.done || {};
+        state.notes = row.state.notes || {};
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(UPDATED_AT_KEY, row.updated_at || new Date().toISOString());
+        render();
+        setSyncStatus("synced", "Sincronizado");
+        return;
+      }
+      await window.InsForge.upsertState(clientId, state);
+      setSyncStatus("synced", "Sincronizado");
+      return;
+    }
+    if (Object.keys(state.done).length || Object.keys(state.notes).length) {
+      await window.InsForge.upsertState(clientId, state);
+    }
+    setSyncStatus("synced", "Sincronizado");
+  } catch (err) {
+    console.warn("[sync] bootstrap failed", err);
+    const offline = /Failed to fetch|NetworkError|TypeError/i.test(String(err && err.message));
+    setSyncStatus(offline ? "offline" : "error", offline ? "Sin conexión · modo local" : "Error de backend");
+  }
+}
+
+window.addEventListener("online", () => bootstrapSync());
