@@ -73,6 +73,30 @@ Para usar el mismo progreso desde otro navegador / teléfono:
 1. Cópialo desde el chip "ID: …" en la barra superior.
 2. En el otro dispositivo, pulsa **🔑 Cambiar ID**, pega el UUID y recarga.
 
+## 🚢 Deploy a InsForge
+
+Esta app es estática, así que el deploy es un solo comando.
+
+```bash
+# Desde tu máquina (no funciona desde un sandbox con red restringida):
+./deploy.sh uak_TU_USER_API_KEY
+```
+
+Lo que hace:
+
+1. `npx @insforge/cli login --user-api-key uak_…`
+2. `npx @insforge/cli link --project-id 812f6d80-43c3-4ef9-881c-5305954c7b11`
+3. Aplica `db/schema.sql` si la CLI lo soporta (si no, córrelo en el dashboard).
+4. `npx @insforge/cli deployments deploy .` — sube el sitio estático.
+
+La CLI imprime al final la URL pública (algo como
+`https://<deploy-id>.app.insforge.dev`). El deploy excluye automáticamente
+`.git`, `node_modules`, `.claude` y similares.
+
+> Desde este sandbox no puedo ejecutarlo: el firewall bloquea
+> `api.insforge.dev` con `x-deny-reason: host_not_allowed`. Por eso te dejo
+> `deploy.sh` para que lo corras tú con un solo comando.
+
 ## 📂 Estructura
 
 ```
@@ -81,7 +105,8 @@ Para usar el mismo progreso desde otro navegador / teléfono:
 ├── styles.css      # Tema oscuro tipo RPG
 ├── app.js          # Lógica + datos de las 50 misiones + sync
 ├── insforge.js     # Cliente REST contra InsForge
-└── db/schema.sql   # Tabla quest_state + RLS para rol anon
+├── db/schema.sql   # Tabla quest_state + RLS para rol anon
+└── deploy.sh       # Login + link + deploy en un solo comando
 ```
 
 ## 🏆 Rangos
