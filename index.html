@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0b14" />
+<title>Misiones Secundarias · 50 Quests</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">⚔️</div>
+    <div>
+      <h1>Misiones Secundarias</h1>
+      <p class="subtitle">La vida es más que trabajo y bed rotting</p>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="level-box">
+      <span class="level-label">Nivel</span>
+      <span class="level-number" id="level">1</span>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-meta">
+        <span id="xpText">0 / 50 XP</span>
+        <span id="rankText">Rango: Aventurero Novato</span>
+      </div>
+      <div class="xp-bar">
+        <div class="xp-fill" id="xpFill"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="filters" id="filters">
+  <button class="chip active" data-cat="all">
+    <span class="chip-icon">✦</span> Todas <span class="chip-count" id="count-all">0/50</span>
+  </button>
+  <button class="chip" data-cat="fisicas">
+    <span class="chip-icon">💪</span> Físicas <span class="chip-count" id="count-fisicas">0/10</span>
+  </button>
+  <button class="chip" data-cat="mentales">
+    <span class="chip-icon">🧠</span> Mentales <span class="chip-count" id="count-mentales">0/10</span>
+  </button>
+  <button class="chip" data-cat="sociales">
+    <span class="chip-icon">🤝</span> Sociales <span class="chip-count" id="count-sociales">0/10</span>
+  </button>
+  <button class="chip" data-cat="aventura">
+    <span class="chip-icon">🧭</span> Aventura <span class="chip-count" id="count-aventura">0/10</span>
+  </button>
+  <button class="chip" data-cat="creativas">
+    <span class="chip-icon">🎨</span> Creativas <span class="chip-count" id="count-creativas">0/10</span>
+  </button>
+</nav>
+
+<main id="quests"></main>
+
+<div class="toolbar">
+  <button class="btn ghost" id="exportBtn">⬇️ Exportar progreso</button>
+  <button class="btn ghost" id="importBtn">⬆️ Importar</button>
+  <input type="file" id="importFile" accept="application/json" hidden />
+  <button class="btn danger" id="resetBtn">↺ Reiniciar todo</button>
+</div>
+
+<footer class="footer">
+  <p>Inspirado en <em>@philosophysage</em> · 50 misiones para una vida menos aburrida.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="noteDialog" class="dialog">
+  <form method="dialog" id="noteForm">
+    <h3 id="dialogTitle">Notas de la misión</h3>
+    <p class="dialog-quest" id="dialogQuest"></p>
+    <label for="noteText">Anota tu experiencia, fecha o reflexión:</label>
+    <textarea id="noteText" rows="5" placeholder="¿Cuándo? ¿Cómo te sentiste? ¿Qué aprendiste?"></textarea>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" id="dialogCancel">Cancelar</button>
+      <button type="submit" class="btn primary" id="dialogSave">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
