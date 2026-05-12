@@ -1,90 +1,13 @@
-const QUESTS = [
-  // Físicas
-  { id: 1,  cat: "fisicas",  text: "Correr 5K sin parar" },
-  { id: 2,  cat: "fisicas",  text: "Completar 100 flexiones en una sola sesión" },
-  { id: 3,  cat: "fisicas",  text: "Aprender a nadar correctamente" },
-  { id: 4,  cat: "fisicas",  text: "Probar un deporte de combate durante 30 días" },
-  { id: 5,  cat: "fisicas",  text: "Hacer una caminata a una montaña y llegar a la cima" },
-  { id: 6,  cat: "fisicas",  text: "Hacer un baño de agua fría durante 30 días seguidos" },
-  { id: 7,  cat: "fisicas",  text: "Entrenar para y completar un desafío físico" },
-  { id: 8,  cat: "fisicas",  text: "Ayunar durante 24 horas y observar tu mente" },
-  { id: 9,  cat: "fisicas",  text: "Aprender a hacer un pino" },
-  { id: 10, cat: "fisicas",  text: "Caminar 10K pasos todos los días durante 90 días" },
-
-  // Mentales
-  { id: 11, cat: "mentales", text: "Leer 12 libros en un año" },
-  { id: 12, cat: "mentales", text: "Aprender un nuevo idioma hasta nivel conversacional" },
-  { id: 13, cat: "mentales", text: "Meditar durante 30 días sin faltar ni uno" },
-  { id: 14, cat: "mentales", text: "Escribir en un diario todas las mañanas durante 90 días" },
-  { id: 15, cat: "mentales", text: "Pasar un día completo completamente solo en silencio" },
-  { id: 16, cat: "mentales", text: "Hacer una semana completa sin redes sociales" },
-  { id: 17, cat: "mentales", text: "Aprender ajedrez y realmente volverse bueno en él" },
-  { id: 18, cat: "mentales", text: "Estudiar un tema del que no sepas absolutamente nada" },
-  { id: 19, cat: "mentales", text: "Escribir tu propia historia desde el principio hasta ahora" },
-  { id: 20, cat: "mentales", text: "Memorizar 10 poemas o citas que te conmuevan" },
-
-  // Sociales
-  { id: 21, cat: "sociales", text: "Ten una conversación real con un extraño" },
-  { id: 22, cat: "sociales", text: "Reconéctate con alguien con quien perdiste el contacto" },
-  { id: 23, cat: "sociales", text: "Dile a alguien exactamente cuánto significa para ti" },
-  { id: 24, cat: "sociales", text: "Pídele disculpas a alguien a quien le debes una disculpa" },
-  { id: 25, cat: "sociales", text: "Haz un amigo en un campo completamente diferente" },
-  { id: 26, cat: "sociales", text: "Pasa un día completo con tu padre o tu madre" },
-  { id: 27, cat: "sociales", text: "Escribe una carta a alguien que te formó" },
-  { id: 28, cat: "sociales", text: "Sé mentor de alguien más joven que tú" },
-  { id: 29, cat: "sociales", text: "Organiza una cena para personas que te importan" },
-  { id: 30, cat: "sociales", text: "Construye una hermandad genuina con otras personas" },
-
-  // Aventura
-  { id: 31, cat: "aventura", text: "Viajar a algún lugar completamente solo" },
-  { id: 32, cat: "aventura", text: "Dormir bajo las estrellas al menos una vez" },
-  { id: 33, cat: "aventura", text: "Visitar un país donde nadie te conozca" },
-  { id: 34, cat: "aventura", text: "Probar algo que de verdad te dé pavor" },
-  { id: 35, cat: "aventura", text: "Conducir a algún lugar sin un destino planeado" },
-  { id: 36, cat: "aventura", text: "Nadar en el océano de noche" },
-  { id: 37, cat: "aventura", text: "Perderte en una ciudad donde nunca hayas estado" },
-  { id: 38, cat: "aventura", text: "Ver el amanecer desde algún lugar hermoso" },
-  { id: 39, cat: "aventura", text: "Comer una comida completamente solo en un restaurante en el extranjero" },
-  { id: 40, cat: "aventura", text: "Hacer algo que tu yo más joven encontraría increíble" },
-
-  // Creativas
-  { id: 41, cat: "creativas", text: "Aprende a cocinar 10 comidas desde cero correctamente" },
-  { id: 42, cat: "creativas", text: "Aprende un instrumento y toca una canción completa" },
-  { id: 43, cat: "creativas", text: "Construye o repara algo con tus propias manos" },
-  { id: 44, cat: "creativas", text: "Escribe algo honesto y compártelo públicamente" },
-  { id: 45, cat: "creativas", text: "Toma fotos de tu vida durante un año completo" },
-  { id: 46, cat: "creativas", text: "Aprende a dibujar aunque sea mal y sigue intentándolo" },
-  { id: 47, cat: "creativas", text: "Inicia un proyecto sin audiencia ni objetivo" },
-  { id: 48, cat: "creativas", text: "Grábate hablando y escúchalo de verdad" },
-  { id: 49, cat: "creativas", text: "Diseña algo de la nada aunque sea pequeño" },
-  { id: 50, cat: "creativas", text: "Crea algo que no existía antes de que lo hicieras" },
-];
-
-const CATEGORIES = {
-  fisicas:   { label: "Físicas",   icon: "💪", color: "var(--c-fisicas)"   },
-  mentales:  { label: "Mentales",  icon: "🧠", color: "var(--c-mentales)"  },
-  sociales:  { label: "Sociales",  icon: "🤝", color: "var(--c-sociales)"  },
-  aventura:  { label: "Aventura",  icon: "🧭", color: "var(--c-aventura)"  },
-  creativas: { label: "Creativas", icon: "🎨", color: "var(--c-creativas)" },
-};
-
-const RANKS = [
-  { min: 0,  label: "Aventurero Novato" },
-  { min: 5,  label: "Buscador de Caminos" },
-  { min: 10, label: "Explorador" },
-  { min: 20, label: "Caballero del Camino" },
-  { min: 30, label: "Maestro de Sí Mismo" },
-  { min: 40, label: "Sabio Errante" },
-  { min: 50, label: "Leyenda Viva" },
-];
-
-const STORAGE_KEY = "side-quests-state-v1";
+/* ── State keys ── */
+const STORAGE_KEY = "side-quests-state-v2";
+const STORAGE_KEY_V1 = "side-quests-state-v1";
 const CLIENT_ID_KEY = "side-quests-client-id";
 const UPDATED_AT_KEY = "side-quests-updated-at";
 
 const clientId = ensureClientId();
 const state = loadState();
 
+/* ── Identity ── */
 function ensureClientId() {
   let id = localStorage.getItem(CLIENT_ID_KEY);
   if (!id) {
@@ -93,38 +16,64 @@ function ensureClientId() {
   }
   return id;
 }
-
 function fallbackUuid() {
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
     const r = (Math.random() * 16) | 0;
-    const v = c === "x" ? r : (r & 0x3) | 0x8;
-    return v.toString(16);
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
   });
 }
 
+/* ── State management ── */
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { done: {}, notes: {} };
-    const parsed = JSON.parse(raw);
-    return { done: parsed.done || {}, notes: parsed.notes || {} };
-  } catch {
-    return { done: {}, notes: {} };
-  }
+    // Try v2 first
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return { progress: p.progress || {}, notes: p.notes || {} };
+    }
+    // Migrate from v1
+    raw = localStorage.getItem(STORAGE_KEY_V1);
+    if (raw) {
+      const old = JSON.parse(raw);
+      const progress = {};
+      if (old.done) {
+        for (const [id, val] of Object.entries(old.done)) {
+          if (val) {
+            const q = QUESTS.find(q => q.id == id);
+            progress[id] = q ? q.steps.length : 0;
+          }
+        }
+      }
+      return { progress, notes: old.notes || {} };
+    }
+  } catch { /* ignore */ }
+  return { progress: {}, notes: {} };
 }
 
 function saveState() {
-  const stamp = new Date().toISOString();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  localStorage.setItem(UPDATED_AT_KEY, stamp);
+  localStorage.setItem(UPDATED_AT_KEY, new Date().toISOString());
   scheduleSync();
 }
 
-function isDone(id) { return !!state.done[id]; }
-function totalDone() { return Object.values(state.done).filter(Boolean).length; }
-function countDoneByCat(cat) {
-  return QUESTS.filter(q => q.cat === cat && isDone(q.id)).length;
+/* ── Helpers ── */
+function getProgress(id) { return state.progress[id] || 0; }
+function getMaxSteps(id) { const q = QUESTS.find(q => q.id === id); return q ? q.steps.length : 0; }
+function isDone(id) { return getProgress(id) >= getMaxSteps(id); }
+function totalDone() { return QUESTS.filter(q => isDone(q.id)).length; }
+function countDoneByCat(cat) { return QUESTS.filter(q => q.cat === cat && isDone(q.id)).length; }
+
+// Cached total steps (invalidated on render)
+let _totalStepsCache = null;
+function totalStepsAll() {
+  if (_totalStepsCache) return _totalStepsCache;
+  let done = 0, max = 0;
+  for (const q of QUESTS) { done += getProgress(q.id); max += q.steps.length; }
+  _totalStepsCache = { done, max };
+  return _totalStepsCache;
 }
+function invalidateStepsCache() { _totalStepsCache = null; }
 
 function rankFor(total) {
   let current = RANKS[0].label;
@@ -132,137 +81,217 @@ function rankFor(total) {
   return current;
 }
 
+// XSS-safe HTML escaping for any user-provided text
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
-
 let activeFilter = "all";
 
+/* ── Render ── */
 function render() {
+  invalidateStepsCache();
   const main = $("#quests");
   main.innerHTML = "";
-
-  const cats = activeFilter === "all"
-    ? Object.keys(CATEGORIES)
-    : [activeFilter];
-
+  const cats = activeFilter === "all" ? Object.keys(CATEGORIES) : [activeFilter];
   for (const cat of cats) {
     const info = CATEGORIES[cat];
     const section = document.createElement("section");
     section.className = "category-section";
     section.dataset.cat = cat;
-
     const done = countDoneByCat(cat);
-
     section.innerHTML = `
       <div class="category-header">
         <h2 class="category-title">
-          <span class="dot" style="background:${info.color}; color:${info.color};"></span>
+          <span class="dot" style="background:${info.color};color:${info.color};"></span>
           ${info.icon} Misiones ${info.label}
         </h2>
         <span class="category-progress">${done} / 10 completadas</span>
       </div>
-      <div class="quest-grid"></div>
-    `;
-
+      <div class="quest-grid"></div>`;
     const grid = $(".quest-grid", section);
-    QUESTS.filter(q => q.cat === cat).forEach(q => {
-      grid.appendChild(renderQuest(q));
-    });
-
+    QUESTS.filter(q => q.cat === cat).forEach(q => grid.appendChild(renderQuest(q)));
     main.appendChild(section);
   }
-
   updateStats();
 }
 
 function renderQuest(q) {
   const info = CATEGORIES[q.cat];
+  const prog = getProgress(q.id);
+  const max = q.steps.length;
+  const done = prog >= max;
+  const pct = max > 0 ? (prog / max) * 100 : 0;
+  const circumference = 2 * Math.PI * 17;
+  const offset = circumference * (1 - pct / 100);
+
   const el = document.createElement("article");
-  el.className = "quest" + (isDone(q.id) ? " done" : "");
+  el.className = "quest" + (done ? " done" : prog > 0 ? " in-progress" : "");
   el.style.setProperty("--cat-color", info.color);
   el.dataset.id = q.id;
 
   const hasNote = !!state.notes[q.id];
+  const nextStep = !done && q.steps[prog] ? q.steps[prog] : "";
 
   el.innerHTML = `
-    <div class="checkbox" role="checkbox" aria-checked="${isDone(q.id)}" tabindex="0" aria-label="Marcar misión ${q.id} como completada">
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
+    <div class="progress-ring" title="${prog}/${max} pasos">
+      <svg viewBox="0 0 40 40">
+        <circle class="ring-bg" cx="20" cy="20" r="17" fill="none"
+                stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+        <circle class="ring-fill" cx="20" cy="20" r="17" fill="none"
+                stroke="${done ? '#06d6a0' : info.color}" stroke-width="3"
+                stroke-linecap="round" stroke-dasharray="${circumference}"
+                stroke-dashoffset="${offset}"
+                transform="rotate(-90 20 20)"/>
       </svg>
+      ${done
+        ? `<svg class="ring-check" viewBox="0 0 24 24" fill="none" stroke="#06d6a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+        : `<span class="ring-label">${prog}/${max}</span>`}
     </div>
     <div class="quest-body">
       <div class="quest-id">Misión #${String(q.id).padStart(2, "0")}</div>
       <p class="quest-text">${q.text}</p>
+      ${!done && nextStep ? `<div class="quest-next-step"><span class="next-arrow">→</span> ${nextStep}</div>` : ""}
+      <div class="step-bar-mini"><div class="step-bar-mini-fill" style="width:${pct}%"></div></div>
       <div class="quest-actions">
         <span class="tag">${info.icon} ${info.label}</span>
-        <button class="icon-btn note-btn ${hasNote ? "has-note" : ""}" type="button" aria-label="Agregar nota">
-          📝 ${hasNote ? "Ver nota" : "Anotar"}
-        </button>
+        ${hasNote ? `<span class="icon-btn has-note">📝 Nota</span>` : ""}
       </div>
-    </div>
-  `;
+    </div>`;
 
-  $(".checkbox", el).addEventListener("click", () => toggle(q.id));
-  $(".checkbox", el).addEventListener("keydown", (e) => {
-    if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(q.id); }
-  });
-  $(".note-btn", el).addEventListener("click", () => openNote(q));
-
+  el.addEventListener("click", () => openQuestDialog(q));
   return el;
 }
 
-function toggle(id) {
-  const wasDone = isDone(id);
-  state.done[id] = !wasDone;
-  saveState();
-
-  const el = document.querySelector(`.quest[data-id="${id}"]`);
-  if (el) {
-    if (!wasDone) {
-      el.classList.add("done", "just-done");
-      setTimeout(() => el.classList.remove("just-done"), 400);
-      const q = QUESTS.find(q => q.id === id);
-      toast(`✅ ¡Misión completada! +1 XP — ${q ? q.text : ""}`);
-    } else {
-      el.classList.remove("done");
-    }
-  }
-
-  updateCategoryHeader(QUESTS.find(q => q.id === id).cat);
-  updateStats();
-
-  if (totalDone() === 50 && !wasDone) {
-    setTimeout(() => toast("🏆 ¡Has completado las 50 misiones! Eres una LEYENDA VIVA."), 600);
+/* ── Stats ── */
+function updateStats() {
+  const done = totalDone();
+  const { done: sDone, max: sMax } = totalStepsAll();
+  const pct = sMax > 0 ? (sDone / sMax) * 100 : 0;
+  $("#xpFill").style.width = pct + "%";
+  $("#xpText").textContent = `${done}/50 misiones · ${sDone}/${sMax} pasos`;
+  $("#level").textContent = String(Math.max(1, Math.floor(done / 5) + 1));
+  $("#rankText").textContent = `Rango: ${rankFor(done)}`;
+  $("#count-all").textContent = `${done}/50`;
+  for (const cat of Object.keys(CATEGORIES)) {
+    $(`#count-${cat}`).textContent = `${countDoneByCat(cat)}/10`;
   }
 }
 
 function updateCategoryHeader(cat) {
   const section = document.querySelector(`.category-section[data-cat="${cat}"]`);
   if (!section) return;
-  const done = countDoneByCat(cat);
-  const progress = $(".category-progress", section);
-  if (progress) progress.textContent = `${done} / 10 completadas`;
+  $(".category-progress", section).textContent = `${countDoneByCat(cat)} / 10 completadas`;
 }
 
-function updateStats() {
-  const total = totalDone();
-  const pct = (total / 50) * 100;
-  $("#xpFill").style.width = pct + "%";
-  $("#xpText").textContent = `${total} / 50 XP`;
-  $("#level").textContent = String(Math.max(1, Math.floor(total / 5) + 1));
-  $("#rankText").textContent = `Rango: ${rankFor(total)}`;
-  $("#count-all").textContent = `${total}/50`;
-  for (const cat of Object.keys(CATEGORIES)) {
-    $(`#count-${cat}`).textContent = `${countDoneByCat(cat)}/10`;
-  }
-}
-
+/* ── Filters ── */
 function setFilter(cat) {
   activeFilter = cat;
   $$(".chip").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
   render();
 }
+$("#filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (btn) setFilter(btn.dataset.cat);
+});
 
+/* ── Quest detail dialog ── */
+let activeQuestId = null;
+
+function openQuestDialog(q) {
+  activeQuestId = q.id;
+  const info = CATEGORIES[q.cat];
+  const prog = getProgress(q.id);
+  const max = q.steps.length;
+  const done = prog >= max;
+
+  $("#qdCat").innerHTML = `${info.icon} ${info.label}`;
+  $("#qdCat").style.setProperty("--qd-color", info.color);
+  $("#qdTitle").textContent = `Misión #${String(q.id).padStart(2, "0")}`;
+  $("#qdText").textContent = q.text;
+  $("#qdProgressLabel").textContent = done ? "¡Misión completada!" : `Paso ${prog} de ${max}`;
+  $("#qdProgressFill").style.width = (max > 0 ? (prog / max) * 100 : 0) + "%";
+
+  const stepsEl = $("#qdSteps");
+  stepsEl.innerHTML = "";
+  q.steps.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.className = "qd-step" + (i < prog ? " completed" : i === prog ? " current" : "");
+    li.innerHTML = `
+      <span class="qd-step-marker">${i < prog ? "✓" : i + 1}</span>
+      <span class="qd-step-text">${s}</span>`;
+    stepsEl.appendChild(li);
+  });
+
+  $("#qdNote").value = state.notes[q.id] || "";
+
+  const advBtn = $("#qdAdvance");
+  const regBtn = $("#qdRegress");
+  advBtn.style.display = done ? "none" : "";
+  advBtn.textContent = `✓ Completar paso ${prog + 1}`;
+  regBtn.style.display = prog > 0 ? "" : "none";
+
+  $("#questDialog").showModal();
+}
+
+function advanceStep() {
+  if (activeQuestId == null) return;
+  const q = QUESTS.find(q => q.id === activeQuestId);
+  if (!q) return;
+  const prog = getProgress(q.id);
+  if (prog >= q.steps.length) return;
+
+  state.progress[q.id] = prog + 1;
+  saveNote();
+  saveState();
+
+  const newProg = getProgress(q.id);
+  const justDone = newProg >= q.steps.length;
+
+  if (justDone) {
+    toast(`🏆 ¡Misión #${String(q.id).padStart(2,"0")} completada!`);
+    if (totalDone() === 50) {
+      setTimeout(() => toast("👑 ¡Has completado las 50 misiones! Eres una LEYENDA VIVA."), 800);
+    }
+  } else {
+    toast(`✅ Paso ${newProg}/${q.steps.length} completado`);
+  }
+
+  render();
+  openQuestDialog(q);
+}
+
+function regressStep() {
+  if (activeQuestId == null) return;
+  const q = QUESTS.find(q => q.id === activeQuestId);
+  if (!q) return;
+  const prog = getProgress(q.id);
+  if (prog <= 0) return;
+  state.progress[q.id] = prog - 1;
+  saveNote();
+  saveState();
+  render();
+  openQuestDialog(q);
+  toast(`↩ Paso deshecho`);
+}
+
+function saveNote() {
+  if (activeQuestId == null) return;
+  const val = $("#qdNote").value.trim();
+  if (val) state.notes[activeQuestId] = val;
+  else delete state.notes[activeQuestId];
+}
+
+$("#qdAdvance").addEventListener("click", advanceStep);
+$("#qdRegress").addEventListener("click", regressStep);
+$("#qdClose").addEventListener("click", () => { saveNote(); saveState(); render(); $("#questDialog").close(); });
+$("#qdCloseX").addEventListener("click", () => { saveNote(); saveState(); render(); $("#questDialog").close(); });
+
+/* ── Toast ── */
 let toastTimer;
 function toast(msg) {
   const t = $("#toast");
@@ -272,45 +301,10 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
 }
 
-// Notes dialog
-let activeNoteId = null;
-function openNote(q) {
-  activeNoteId = q.id;
-  $("#dialogQuest").textContent = `#${String(q.id).padStart(2,"0")} — ${q.text}`;
-  $("#noteText").value = state.notes[q.id] || "";
-  $("#noteDialog").showModal();
-  setTimeout(() => $("#noteText").focus(), 50);
-}
-
-$("#noteForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (activeNoteId == null) return;
-  const val = $("#noteText").value.trim();
-  if (val) state.notes[activeNoteId] = val;
-  else delete state.notes[activeNoteId];
-  saveState();
-  $("#noteDialog").close();
-  const btn = document.querySelector(`.quest[data-id="${activeNoteId}"] .note-btn`);
-  if (btn) {
-    btn.classList.toggle("has-note", !!state.notes[activeNoteId]);
-    btn.innerHTML = `📝 ${state.notes[activeNoteId] ? "Ver nota" : "Anotar"}`;
-  }
-  activeNoteId = null;
-});
-
-$("#dialogCancel").addEventListener("click", () => $("#noteDialog").close());
-
-// Filter chips
-$("#filters").addEventListener("click", (e) => {
-  const btn = e.target.closest(".chip");
-  if (!btn) return;
-  setFilter(btn.dataset.cat);
-});
-
-// Toolbar
+/* ── Toolbar ── */
 $("#resetBtn").addEventListener("click", () => {
   if (confirm("¿Reiniciar todo el progreso? Esta acción no se puede deshacer.")) {
-    state.done = {};
+    state.progress = {};
     state.notes = {};
     saveState();
     render();
@@ -332,59 +326,155 @@ $("#exportBtn").addEventListener("click", () => {
   toast("⬇️ Progreso exportado.");
 });
 
-$("#changeIdBtn").addEventListener("click", async () => {
+$("#changeIdBtn").addEventListener("click", () => {
   const current = localStorage.getItem(CLIENT_ID_KEY) || "";
-  const next = prompt(
-    "Pega aquí el ID (UUID) del dispositivo que quieres usar para cargar su progreso.\n\nDeja vacío y cancela para conservar el actual.",
-    current
-  );
+  const next = prompt("Pega aquí el ID (UUID) del dispositivo que quieres usar.\nDeja vacío para conservar el actual.", current);
   if (!next || next === current) return;
-  if (!/^[0-9a-fA-F-]{36}$/.test(next.trim())) {
-    toast("⚠️ El ID debe ser un UUID válido.");
-    return;
-  }
+  if (!/^[0-9a-fA-F-]{36}$/.test(next.trim())) { toast("⚠️ El ID debe ser un UUID válido."); return; }
   localStorage.setItem(CLIENT_ID_KEY, next.trim());
   toast("🔁 ID actualizado. Recargando…");
   setTimeout(() => location.reload(), 700);
 });
 
 $("#importBtn").addEventListener("click", () => $("#importFile").click());
-$("#importFile").addEventListener("change", async (e) => {
+$("#importFile").addEventListener("change", async e => {
   const file = e.target.files?.[0];
   if (!file) return;
   try {
     const text = await file.text();
     const parsed = JSON.parse(text);
-    state.done = parsed.done || {};
-    state.notes = parsed.notes || {};
+    // Support both v1 and v2 imports
+    if (parsed.progress) {
+      // Validate: clamp progress values to actual step counts
+      const cleanProgress = {};
+      for (const [id, val] of Object.entries(parsed.progress)) {
+        const numId = Number(id);
+        const q = QUESTS.find(q => q.id === numId || q.id == id);
+        if (q) cleanProgress[id] = Math.min(Math.max(0, Number(val) || 0), q.steps.length);
+      }
+      state.progress = cleanProgress;
+    } else if (parsed.done) {
+      state.progress = {};
+      for (const [id, val] of Object.entries(parsed.done)) {
+        if (val) {
+          const q = QUESTS.find(q => q.id == id);
+          state.progress[id] = q ? q.steps.length : 0;
+        }
+      }
+    }
+    // Sanitize notes: only keep strings
+    const cleanNotes = {};
+    if (parsed.notes && typeof parsed.notes === "object") {
+      for (const [id, val] of Object.entries(parsed.notes)) {
+        if (typeof val === "string" && val.trim()) cleanNotes[id] = val.trim();
+      }
+    }
+    state.notes = cleanNotes;
     saveState();
     render();
+    // Force immediate sync so the imported data reaches the backend
+    runSync();
     toast("⬆️ Progreso importado correctamente.");
-  } catch {
-    toast("⚠️ No se pudo leer el archivo.");
-  }
+  } catch { toast("⚠️ No se pudo leer el archivo."); }
   e.target.value = "";
 });
 
+/* ── Init ── */
 render();
 initClientIdUi();
-bootstrapSync();
+initAuth();
 
-// ---- Sync layer ----------------------------------------------------------
+/* ── Auth layer ── */
+async function initAuth() {
+  if (!window.InsForge) { setSyncStatus("offline", "Modo local"); updateAuthUi(); return; }
 
+  // Check for existing session
+  try {
+    const user = await window.InsForge.checkSession();
+    if (user) {
+      // Migrate anon data to user account
+      await window.InsForge.migrateAnonToUser(clientId);
+    }
+    updateAuthUi();
+    await bootstrapSync();
+  } catch (err) {
+    console.warn("[auth] init failed", err);
+    updateAuthUi();
+    await bootstrapSync();
+  }
+
+  // Google sign-in button
+  const googleBtn = $("#googleSignIn");
+  if (googleBtn) {
+    googleBtn.addEventListener("click", async () => {
+      try {
+        googleBtn.disabled = true;
+        googleBtn.textContent = "Redirigiendo…";
+        await window.InsForge.signInWithGoogle();
+      } catch (err) {
+        console.error("[auth] google sign-in failed", err);
+        toast("⚠️ Error al iniciar sesión con Google");
+        googleBtn.disabled = false;
+        googleBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Entrar con Google`;
+      }
+    });
+  }
+
+  // Sign out button
+  const signOutBtn = $("#signOutBtn");
+  if (signOutBtn) {
+    signOutBtn.addEventListener("click", async () => {
+      try {
+        await window.InsForge.signOut();
+        updateAuthUi();
+        toast("👋 Sesión cerrada");
+        await bootstrapSync();
+      } catch (err) {
+        console.error("[auth] sign out failed", err);
+        toast("⚠️ Error al cerrar sesión");
+      }
+    });
+  }
+}
+
+function updateAuthUi() {
+  const user = window.InsForge?.getUser?.();
+  const anonEl = $("#authAnon");
+  const userEl = $("#authUser");
+
+  if (user) {
+    if (anonEl) anonEl.style.display = "none";
+    if (userEl) {
+      userEl.style.display = "flex";
+      const avatar = $("#authAvatar");
+      const name = $("#authName");
+      if (avatar) {
+        avatar.src = user.profile?.avatar_url || "";
+        avatar.style.display = user.profile?.avatar_url ? "" : "none";
+      }
+      if (name) name.textContent = user.profile?.name || user.email || "Usuario";
+    }
+    // Update client ID label to show user info
+    const label = $("#clientIdLabel");
+    if (label) {
+      label.textContent = `🔒 ${user.email}`;
+      label.title = `Sesión activa: ${user.email}\nID: ${user.id}`;
+    }
+  } else {
+    if (anonEl) anonEl.style.display = "flex";
+    if (userEl) userEl.style.display = "none";
+  }
+}
+
+/* ── Sync layer ── */
 function initClientIdUi() {
   const label = $("#clientIdLabel");
   if (!label) return;
-  const short = clientId.slice(0, 8);
-  label.textContent = `ID: ${short}…`;
+  label.textContent = `ID: ${clientId.slice(0, 8)}…`;
   label.title = `Tu ID de dispositivo:\n${clientId}\n\nClic para copiar.`;
   label.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(clientId);
-      toast(`📋 ID copiado: ${clientId}`);
-    } catch {
-      toast(clientId);
-    }
+    try { await navigator.clipboard.writeText(clientId); toast(`📋 ID copiado: ${clientId}`); }
+    catch { toast(clientId); }
   });
 }
 
@@ -395,9 +485,7 @@ function setSyncStatus(stateName, text) {
   $(".sync-text", el).textContent = text;
 }
 
-let syncTimer = null;
-let syncing = false;
-let pendingSync = false;
+let syncTimer = null, syncing = false, pendingSync = false;
 
 function scheduleSync() {
   if (!window.InsForge) return;
@@ -419,18 +507,12 @@ async function runSync() {
     setSyncStatus("error", "Error al sincronizar");
   } finally {
     syncing = false;
-    if (pendingSync) {
-      pendingSync = false;
-      scheduleSync();
-    }
+    if (pendingSync) { pendingSync = false; scheduleSync(); }
   }
 }
 
 async function bootstrapSync() {
-  if (!window.InsForge) {
-    setSyncStatus("offline", "Modo local");
-    return;
-  }
+  if (!window.InsForge) { setSyncStatus("offline", "Modo local"); return; }
   setSyncStatus("syncing", "Cargando progreso…");
   try {
     const row = await window.InsForge.fetchState(clientId);
@@ -438,7 +520,7 @@ async function bootstrapSync() {
       const localStamp = Date.parse(localStorage.getItem(UPDATED_AT_KEY) || "") || 0;
       const remoteStamp = Date.parse(row.updated_at || "") || 0;
       if (remoteStamp >= localStamp) {
-        state.done = row.state.done || {};
+        state.progress = row.state.progress || {};
         state.notes = row.state.notes || {};
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         localStorage.setItem(UPDATED_AT_KEY, row.updated_at || new Date().toISOString());
@@ -450,7 +532,7 @@ async function bootstrapSync() {
       setSyncStatus("synced", "Sincronizado");
       return;
     }
-    if (Object.keys(state.done).length || Object.keys(state.notes).length) {
+    if (Object.keys(state.progress).length || Object.keys(state.notes).length) {
       await window.InsForge.upsertState(clientId, state);
     }
     setSyncStatus("synced", "Sincronizado");
@@ -462,3 +544,4 @@ async function bootstrapSync() {
 }
 
 window.addEventListener("online", () => bootstrapSync());
+

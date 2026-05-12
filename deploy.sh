@@ -31,8 +31,12 @@ npx @insforge/cli link --project-id "${PROJECT_ID}"
 echo "→ Aplicando esquema SQL (idempotente)…"
 if npx @insforge/cli db --help 2>&1 | grep -q ' sql '; then
   npx @insforge/cli db sql < db/schema.sql || true
+  npx @insforge/cli db sql < db/migrate-v2.sql || true
+elif npx @insforge/cli db --help 2>&1 | grep -q ' import '; then
+  npx @insforge/cli db import db/schema.sql || true
+  npx @insforge/cli db import db/migrate-v2.sql || true
 else
-  echo "  (la CLI no expone 'db sql'; corre db/schema.sql desde el dashboard)"
+  echo "  (la CLI no expone 'db sql' ni 'db import'; corre los SQL desde el dashboard)"
 fi
 
 echo "→ Deploy frontend…"

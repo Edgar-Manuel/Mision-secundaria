@@ -1,124 +1,130 @@
 # Misiones Secundarias · 50 Side Quests
 
-Una app web ligera, sin dependencias, para completar las **50 misiones secundarias** de la vida (inspiradas en el post de [@philosophysage](https://x.com/philosophysage)).
+Una app web para completar las **50 misiones secundarias** de la vida (inspiradas en [@philosophysage](https://x.com/philosophysage)). Sistema de progresión por pasos, login con Google, y sincronización entre dispositivos.
 
 > *"You're bored because you don't do side quests, bro. Life is more than just work and bed rotting."*
 
+**🌐 Live:** [https://k52z9met.insforge.site](https://k52z9met.insforge.site)
+
 ## ✨ Características
 
-- **50 misiones** organizadas en 5 categorías:
+- **50 misiones** con **214 pasos** progresivos en 5 categorías:
   - 💪 **Físicas** — cuerpo, disciplina, resistencia
   - 🧠 **Mentales** — lectura, meditación, aprendizaje
   - 🤝 **Sociales** — vínculos, conversaciones, gratitud
   - 🧭 **Aventura** — viajes, miedos, lo desconocido
   - 🎨 **Creativas** — construir, escribir, expresarse
-- Sistema de **XP, nivel y rangos** estilo RPG.
+- **Progresión por pasos** — cada misión tiene 4-5 hitos intermedios; nada de "todo o nada".
+- **Anillos de progreso** visuales por misión con indicador del siguiente paso.
+- **Diálogo de detalle** con lista de pasos, barra de progreso, notas, y avance/retroceso.
+- Sistema de **XP, nivel y rangos** estilo RPG (dual: misiones completadas + pasos totales).
+- **Login con Google** — opcional; cada usuario tiene su progreso independiente.
+- **Modo anónimo** — funciona sin registro; sincroniza por `client_id` (UUID del dispositivo).
+- **Sincronización** en tiempo real con backend InsForge (PostgreSQL + RLS).
 - **Notas** por misión para registrar tu experiencia.
-- **Filtro por categoría** y progreso por categoría.
-- Persistencia local con `localStorage` (no se sube nada a la nube).
+- **Filtro por categoría** con contadores en vivo.
 - **Exportar / importar** progreso como JSON.
-- 100% sin frameworks, sin build, sin tracking.
+- **Offline-first** — todo funciona con `localStorage`, la nube es un plus.
+- 100% vanilla HTML + CSS + JS, sin frameworks, sin build.
 
 ## 🚀 Cómo usarla
 
+### Opción rápida
+
+Visita [https://k52z9met.insforge.site](https://k52z9met.insforge.site) y empieza.
+
+### Local
+
 ```bash
-# servidor local (recomendado para que funcione fetch)
+# cualquier servidor estático sirve
 python3 -m http.server 8000
-# luego visita http://localhost:8000
+# → http://localhost:8000
 ```
 
-Abrirla con `file://` también funciona en modo offline, pero la sincronización
-con InsForge requiere `http://` o `https://`.
+> La sincronización con InsForge requiere `http://` o `https://`.
+
+## 🔐 Autenticación
+
+| Modo | Cómo funciona |
+|------|---------------|
+| **Anónimo** | Se genera un `client_id` UUID por dispositivo. El progreso vive en `localStorage` + nube. |
+| **Google** | Click en "Entrar con Google" → OAuth redirect → progreso vinculado a tu cuenta. |
+
+Al hacer login con Google, los datos anónimos del dispositivo se migran automáticamente a la cuenta.
 
 ## ☁️ Backend (InsForge)
 
-La app sincroniza tu progreso con un proyecto de **InsForge** vía REST. Los
-credenciales en `insforge.js` son publicables (`apikey` + `anon JWT`):
-el aislamiento por dispositivo se hace con un `client_id` (UUID) generado en el
-navegador.
+La app sincroniza tu progreso con un proyecto de **InsForge** via REST.
 
-### 1) Crear la tabla `quest_state`
+Los credenciales en `insforge.js` son publicables (`apikey` + `anon JWT`). El aislamiento se hace via:
+- **Anónimos:** filtro por `client_id` (UUID aleatorio).
+- **Autenticados:** filtro por `user_id` (ID de la cuenta Google).
 
-Ejecuta `db/schema.sql` **una sola vez** en tu proyecto. Tres formas:
+### Configurar la base de datos
 
-**a) Dashboard de InsForge** → SQL editor → pegar `db/schema.sql` → Run.
-
-**b) `psql` desde tu máquina** (no funciona desde este sandbox por firewall):
+1. Ejecuta `db/schema.sql` en tu proyecto (tabla `quest_state` + trigger + RLS para `anon`).
+2. Ejecuta `db/migrate-v2.sql` (añade columna `user_id` + RLS para `authenticated`).
 
 ```bash
-PGPASSWORD='<tu_password>' psql \
-  "host=k52z9met.eu-central.database.insforge.app port=5432 \
-   dbname=insforge user=postgres sslmode=require" \
-  -f db/schema.sql
+# Via CLI de InsForge:
+insforge db import db/schema.sql
+insforge db import db/migrate-v2.sql
 ```
 
-**c) CLI de InsForge** (cuando tengas una `uak_` user API key):
+### Cambiar de proyecto
 
-```bash
-npx @insforge/cli login --user-api-key uak_xxx
-npx @insforge/cli link --project-id 812f6d80-43c3-4ef9-881c-5305954c7b11
-npx @insforge/cli db sql < db/schema.sql      # o copia/pega en el dashboard
-```
-
-### 2) Cambiar de proyecto
-
-Edita `insforge.js` y reemplaza `url`, `anonKey` y `anonJwt` por los de tu
-propio proyecto (los obtienes en el dashboard → Settings → API).
-
-### 3) Compartir progreso entre dispositivos
-
-Cada navegador genera su propio `client_id` (visible en la barra superior).
-Para usar el mismo progreso desde otro navegador / teléfono:
-
-1. Cópialo desde el chip "ID: …" en la barra superior.
-2. En el otro dispositivo, pulsa **🔑 Cambiar ID**, pega el UUID y recarga.
+Edita `insforge.js` y reemplaza `url`, `anonKey` y `anonJwt` por los de tu propio proyecto.
 
 ## 🚢 Deploy a InsForge
 
-Esta app es estática, así que el deploy es un solo comando.
-
 ```bash
-# Desde tu máquina (no funciona desde un sandbox con red restringida):
-./deploy.sh uak_TU_USER_API_KEY
+# Login y link (una vez)
+insforge login --user-api-key uak_TU_KEY
+insforge link --project-id 812f6d80-43c3-4ef9-881c-5305954c7b11
+
+# Deploy
+insforge deployments deploy .
 ```
 
-Lo que hace:
-
-1. `npx @insforge/cli login --user-api-key uak_…`
-2. `npx @insforge/cli link --project-id 812f6d80-43c3-4ef9-881c-5305954c7b11`
-3. Aplica `db/schema.sql` si la CLI lo soporta (si no, córrelo en el dashboard).
-4. `npx @insforge/cli deployments deploy .` — sube el sitio estático.
-
-La CLI imprime al final la URL pública (algo como
-`https://<deploy-id>.app.insforge.dev`). El deploy excluye automáticamente
-`.git`, `node_modules`, `.claude` y similares.
-
-> Desde este sandbox no puedo ejecutarlo: el firewall bloquea
-> `api.insforge.dev` con `x-deny-reason: host_not_allowed`. Por eso te dejo
-> `deploy.sh` para que lo corras tú con un solo comando.
+O usa el script automatizado:
+```bash
+./deploy.sh uak_TU_USER_API_KEY
+```
 
 ## 📂 Estructura
 
 ```
 .
-├── index.html      # Marcado de la app
-├── styles.css      # Tema oscuro tipo RPG
-├── app.js          # Lógica + datos de las 50 misiones + sync
-├── insforge.js     # Cliente REST contra InsForge
-├── db/schema.sql   # Tabla quest_state + RLS para rol anon
-└── deploy.sh       # Login + link + deploy en un solo comando
+├── index.html        # App shell + auth bar + quest dialog
+├── styles.css        # Tema oscuro RPG con glassmorphism
+├── quests-data.js    # 50 misiones con 214 pasos progresivos
+├── app.js            # Lógica + progresión + auth UI + sync
+├── insforge.js       # Cliente REST + Auth SDK (@insforge/sdk)
+├── db/
+│   ├── schema.sql    # Tabla quest_state + trigger + RLS (anon)
+│   └── migrate-v2.sql # user_id + RLS (authenticated)
+└── deploy.sh         # Login + link + deploy en un comando
 ```
 
 ## 🏆 Rangos
 
-| XP    | Rango                  |
-| ----- | ---------------------- |
-| 0     | Aventurero Novato      |
-| 5     | Buscador de Caminos    |
-| 10    | Explorador             |
-| 20    | Caballero del Camino   |
-| 30    | Maestro de Sí Mismo    |
-| 40    | Sabio Errante          |
-| 50    | Leyenda Viva 🏆        |
+| Misiones | Rango                  |
+| -------- | ---------------------- |
+| 0        | Aventurero Novato      |
+| 5        | Buscador de Caminos    |
+| 10       | Explorador             |
+| 20       | Caballero del Camino   |
+| 30       | Maestro de Sí Mismo    |
+| 40       | Sabio Errante          |
+| 50       | Leyenda Viva 🏆        |
+
+## 🛠️ Stack
+
+- **Frontend:** HTML5 + Vanilla CSS + Vanilla JS (cero dependencias locales)
+- **Backend:** InsForge (PostgreSQL, REST API, Auth, OAuth)
+- **Auth SDK:** `@insforge/sdk@1.2.7` via [esm.sh](https://esm.sh) CDN
+- **Hosting:** InsForge Deployments
+
+---
 
 Ahora deja el teléfono y completa una misión. 🗡️
